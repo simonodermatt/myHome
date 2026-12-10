@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>myHome · sdev</title>
+    <meta
+      name="description"
+      content="Lokaler Einstiegspunkt für die Dienste auf dem Heimserver sdev."
+    />
+
+    <!-- PWA & Android Chrome -->
+    <meta
+      name="theme-color"
+      content="#FAFAFA"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0E0E0E"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="myHome" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-inner">
+          <h1 class="app-title">myHome</h1>
+          <p class="app-subtitle" id="server-subtitle">Heimserver · sdev</p>
+        </div>
+      </header>
+
+      <section class="status-bar" aria-label="Serverstatus">
+        <div class="status-bar-inner">
+          <div class="status-indicator" role="status" aria-live="polite">
+            <span
+              class="status-dot"
+              id="server-status-dot"
+              data-status="checking"
+              aria-hidden="true"
+            ></span>
+            <span class="status-text" id="server-status-text"
+              >Prüft Verbindung…</span
+            >
+          </div>
+          <span class="server-host" id="server-host">192.168.0.165</span>
+        </div>
+      </section>
+
+      <section
+        class="offline-notice"
+        id="offline-notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <div class="offline-notice-inner">
+          <p class="offline-notice-title">sDev nicht erreichbar</p>
+          <p class="offline-notice-body">
+            WLAN prüfen oder mit dem Heimnetz verbinden.
+          </p>
+        </div>
+      </section>
+
+      <main class="main-content">
+        <div class="section-header">
+          <h2 class="section-title">DIENSTE</h2>
+          <span class="section-count" id="service-count" aria-label="Anzahl Dienste"
+            >02</span
+          >
+        </div>
+
+        <ol class="service-list" id="service-list" aria-label="Verfügbare Dienste">
+          <!-- Wird unmittelbar durch app.js gerendert -->
+        </ol>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <span class="timestamp" id="last-checked">Prüft…</span>
+          <button
+            type="button"
+            class="refresh-btn"
+            id="refresh-btn"
+            aria-label="Status aktualisieren"
+            aria-busy="false"
+          >
+            <svg
+              class="refresh-icon"
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="square"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6" />
+              <path d="M13.5 2.5v2.75h-2.75" />
+            </svg>
+            <span>Aktualisieren</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <noscript>
+      <div class="noscript-bar">
+        JavaScript wird für die Live-Statusprüfung benötigt.
+      </div>
+    </noscript>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

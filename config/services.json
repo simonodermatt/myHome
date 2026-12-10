@@ -1,0 +1,38 @@
+{
+  "server": {
+    "name": "sdev",
+    "displayName": "sDev",
+    "subtitle": "Heimserver · sdev",
+    "host": "192.168.0.165"
+  },
+  "pollIntervalMs": 15000,
+  "services": [
+    {
+      "id": "cockpit",
+      "name": "Cockpit",
+      "description": "Serververwaltung",
+      "url": "https://192.168.0.165:9090",
+      "protocol": "https",
+      "port": 9090,
+      "check": {
+        "type": "https",
+        "url": "https://127.0.0.1:9090/",
+        "insecureSkipVerify": true,
+        "timeoutMs": 1500
+      }
+    },
+    {
+      "id": "my-music",
+      "name": "my Music",
+      "description": "Musikserver · OwnTone",
+      "url": "http://192.168.0.165:3689",
+      "protocol": "http",
+      "port": 3689,
+      "check": {
+        "type": "http",
+        "url": "http://127.0.0.1:3689/",
+        "timeoutMs": 1500
+      }
+    }
+  ]
+}
