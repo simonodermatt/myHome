@@ -67,7 +67,7 @@ describe("config normalization & extensibility", () => {
         { id: "notes", name: "Notizen", description: "Wiki", url: "http://192.168.0.165:8013", protocol: "http", port: 8013 },
       ],
     });
-    expect(future.services).toHaveLength(7);
+    expect(future.services).toHaveLength(8);
     expect(future.pollIntervalMs).toBe(10000);
   });
 });
@@ -84,6 +84,7 @@ describe("status state transitions (online / partial / offline)", () => {
           cockpit: { status: "online" },
           "my-music": { status: "online" },
           "kunst-fileshare": { status: "online" },
+          "kunst-archiv": { status: "online" },
         },
       },
       true
@@ -94,6 +95,7 @@ describe("status state transitions (online / partial / offline)", () => {
       cockpit: "online",
       "my-music": "online",
       "kunst-fileshare": "online",
+      "kunst-archiv": "online",
     });
   });
 
@@ -106,6 +108,7 @@ describe("status state transitions (online / partial / offline)", () => {
           cockpit: { status: "online" },
           "my-music": { status: "offline" },
           "kunst-fileshare": { status: "online" },
+          "kunst-archiv": { status: "online" },
         },
       },
       true
@@ -116,6 +119,7 @@ describe("status state transitions (online / partial / offline)", () => {
       cockpit: "online",
       "my-music": "offline",
       "kunst-fileshare": "online",
+      "kunst-archiv": "online",
     });
   });
 
@@ -127,6 +131,7 @@ describe("status state transitions (online / partial / offline)", () => {
       cockpit: "offline",
       "my-music": "offline",
       "kunst-fileshare": "offline",
+      "kunst-archiv": "offline",
     });
   });
 });

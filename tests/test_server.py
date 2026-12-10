@@ -72,10 +72,11 @@ class ConfigValidationTests(unittest.TestCase):
         cfg = myhome_app.load_config(ROOT_DIR / "config" / "services.json")
         self.assertEqual(cfg["server"]["host"], "192.168.0.165")
         ids = [s["id"] for s in cfg["services"]]
-        self.assertEqual(ids, ["cockpit", "my-music", "kunst-fileshare"])
+        self.assertEqual(ids, ["cockpit", "my-music", "kunst-fileshare", "kunst-archiv"])
         urls = {s["id"]: s["url"] for s in cfg["services"]}
         self.assertEqual(urls["my-music"], "https://192.168.0.165:3443")
         self.assertEqual(urls["kunst-fileshare"], "https://192.168.0.165:8443")
+        self.assertEqual(urls["kunst-archiv"], "https://192.168.0.165:8444")
 
     def test_public_payload_strips_internal_check_config(self) -> None:
         cfg = myhome_app.load_config(ROOT_DIR / "config" / "services.json")
@@ -400,9 +401,11 @@ class LiveDeploymentIntegrationTests(unittest.TestCase):
             self.assertEqual(data["services"]["cockpit"]["status"], "online")
             self.assertEqual(data["services"]["my-music"]["status"], "online")
             self.assertEqual(data["services"]["kunst-fileshare"]["status"], "online")
+            self.assertEqual(data["services"]["kunst-archiv"]["status"], "online")
             self.assertLess(data["services"]["cockpit"]["latencyMs"], 1000)
             self.assertLess(data["services"]["my-music"]["latencyMs"], 1000)
             self.assertLess(data["services"]["kunst-fileshare"]["latencyMs"], 1000)
+            self.assertLess(data["services"]["kunst-archiv"]["latencyMs"], 1000)
         finally:
             conn.close()
 

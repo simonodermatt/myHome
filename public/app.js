@@ -34,6 +34,14 @@ export const DEFAULT_CONFIG = {
       protocol: "https",
       port: 8443,
     },
+    {
+      id: "kunst-archiv",
+      name: "Kunst-Archiv",
+      description: "Werkverwaltung · Scans & Archiv",
+      url: "https://192.168.0.165:8444",
+      protocol: "https",
+      port: 8444,
+    },
   ],
 };
 

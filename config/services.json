@@ -48,6 +48,20 @@
         "insecureSkipVerify": true,
         "timeoutMs": 1500
       }
+    },
+    {
+      "id": "kunst-archiv",
+      "name": "Kunst-Archiv",
+      "description": "Werkverwaltung · Scans & Archiv",
+      "url": "https://192.168.0.165:8444",
+      "protocol": "https",
+      "port": 8444,
+      "check": {
+        "type": "https",
+        "url": "https://127.0.0.1:8444/api/health",
+        "insecureSkipVerify": true,
+        "timeoutMs": 1500
+      }
     }
   ]
 }
