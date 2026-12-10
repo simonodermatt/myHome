@@ -10,6 +10,7 @@ Minimalistischer, lokaler Mobile-Einstiegspunkt (PWA) für die internen Dienste 
   - `02` **my Music** / OwnTone (`https://192.168.0.165:3443`)
   - `03` **Kunst Fileshare** / FileBrowser (`https://192.168.0.165:8443`)
   - `04` **Kunst-Archiv** / Werkverwaltung (`https://192.168.0.165:8444`)
+  - `05` **Docker** / Dozzle (`https://192.168.0.165:8445`)
 
 ## Als Android-App installieren (PWA)
 

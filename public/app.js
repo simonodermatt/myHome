@@ -42,6 +42,14 @@ export const DEFAULT_CONFIG = {
       protocol: "https",
       port: 8444,
     },
+    {
+      id: "dozzle",
+      name: "Docker",
+      description: "Container & Logs · Dozzle",
+      url: "https://192.168.0.165:8445",
+      protocol: "https",
+      port: 8445,
+    },
   ],
 };
 

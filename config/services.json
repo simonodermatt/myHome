@@ -62,6 +62,20 @@
         "insecureSkipVerify": true,
         "timeoutMs": 1500
       }
+    },
+    {
+      "id": "dozzle",
+      "name": "Docker",
+      "description": "Container & Logs · Dozzle",
+      "url": "https://192.168.0.165:8445",
+      "protocol": "https",
+      "port": 8445,
+      "check": {
+        "type": "https",
+        "url": "https://127.0.0.1:8445/healthcheck",
+        "insecureSkipVerify": true,
+        "timeoutMs": 1500
+      }
     }
   ]
 }
