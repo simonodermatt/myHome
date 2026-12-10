@@ -128,9 +128,12 @@ def check_service(service: dict[str, Any]) -> dict[str, Any]:
                 conn = http.client.HTTPConnection(host, port, timeout=timeout_sec)
 
             try:
-                conn.request("HEAD", path, headers={"User-Agent": "myHome-healthcheck/1.0"})
+                method = str(check_cfg.get("method", "HEAD")).upper()
+                if method not in ("HEAD", "GET"):
+                    method = "HEAD"
+                conn.request(method, path, headers={"User-Agent": "myHome-healthcheck/1.0"})
                 resp = conn.getresponse()
-                resp.read()
+                resp.read(4096)
                 http_status = resp.status
                 # Any 2xx, 3xx, or 401/403 (auth required) means the service is up.
                 online = (200 <= resp.status < 400) or resp.status in (401, 403, 405)

@@ -72,7 +72,23 @@
       "port": 8445,
       "check": {
         "type": "https",
+        "method": "GET",
         "url": "https://127.0.0.1:8445/healthcheck",
+        "insecureSkipVerify": true,
+        "timeoutMs": 1500
+      }
+    },
+    {
+      "id": "scan-studio",
+      "name": "scanStudio",
+      "description": "Scanner · Canon LiDE 400",
+      "url": "https://192.168.0.165:8446",
+      "protocol": "https",
+      "port": 8446,
+      "check": {
+        "type": "https",
+        "method": "GET",
+        "url": "https://127.0.0.1:8446/",
         "insecureSkipVerify": true,
         "timeoutMs": 1500
       }

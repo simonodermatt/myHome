@@ -50,6 +50,14 @@ export const DEFAULT_CONFIG = {
       protocol: "https",
       port: 8445,
     },
+    {
+      id: "scan-studio",
+      name: "scanStudio",
+      description: "Scanner · Canon LiDE 400",
+      url: "https://192.168.0.165:8446",
+      protocol: "https",
+      port: 8446,
+    },
   ],
 };
 

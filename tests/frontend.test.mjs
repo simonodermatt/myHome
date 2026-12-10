@@ -67,7 +67,7 @@ describe("config normalization & extensibility", () => {
         { id: "notes", name: "Notizen", description: "Wiki", url: "http://192.168.0.165:8013", protocol: "http", port: 8013 },
       ],
     });
-    expect(future.services).toHaveLength(9);
+    expect(future.services).toHaveLength(10);
     expect(future.pollIntervalMs).toBe(10000);
   });
 });
@@ -86,6 +86,7 @@ describe("status state transitions (online / partial / offline)", () => {
           "kunst-fileshare": { status: "online" },
           "kunst-archiv": { status: "online" },
           dozzle: { status: "online" },
+          "scan-studio": { status: "online" },
         },
       },
       true
@@ -98,6 +99,7 @@ describe("status state transitions (online / partial / offline)", () => {
       "kunst-fileshare": "online",
       "kunst-archiv": "online",
       dozzle: "online",
+      "scan-studio": "online",
     });
   });
 
@@ -112,6 +114,7 @@ describe("status state transitions (online / partial / offline)", () => {
           "kunst-fileshare": { status: "online" },
           "kunst-archiv": { status: "online" },
           dozzle: { status: "online" },
+          "scan-studio": { status: "online" },
         },
       },
       true
@@ -124,6 +127,7 @@ describe("status state transitions (online / partial / offline)", () => {
       "kunst-fileshare": "online",
       "kunst-archiv": "online",
       dozzle: "online",
+      "scan-studio": "online",
     });
   });
 
@@ -137,6 +141,7 @@ describe("status state transitions (online / partial / offline)", () => {
       "kunst-fileshare": "offline",
       "kunst-archiv": "offline",
       dozzle: "offline",
+      "scan-studio": "offline",
     });
   });
 });
