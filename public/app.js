@@ -260,14 +260,17 @@ function initApp() {
       elements.installBtn.hidden = standalone;
     }
     if (elements.fullscreenBtn) {
+      const root = document.documentElement;
       const canFs = Boolean(
-        document.documentElement.requestFullscreen &&
+        (root.requestFullscreen || root.webkitRequestFullscreen) &&
           document.fullscreenEnabled !== false
       );
       elements.fullscreenBtn.hidden = standalone || !canFs;
       elements.fullscreenBtn.setAttribute(
         "aria-pressed",
-        document.fullscreenElement ? "true" : "false"
+        document.fullscreenElement || document.webkitFullscreenElement
+          ? "true"
+          : "false"
       );
     }
     if (elements.headerActions) {
@@ -349,11 +352,15 @@ function initApp() {
 
   if (elements.fullscreenBtn) {
     elements.fullscreenBtn.addEventListener("click", async () => {
+      const root = document.documentElement;
       try {
-        if (document.fullscreenElement) {
-          await document.exitFullscreen();
-        } else if (document.documentElement.requestFullscreen) {
-          await document.documentElement.requestFullscreen();
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+        } else if (root.requestFullscreen) {
+          await root.requestFullscreen();
+        } else if (root.webkitRequestFullscreen) {
+          await root.webkitRequestFullscreen();
         }
       } catch {
         // Ignore if browser rejects fullscreen request
@@ -364,6 +371,7 @@ function initApp() {
   }
 
   document.addEventListener("fullscreenchange", updateHeaderControls);
+  document.addEventListener("webkitfullscreenchange", updateHeaderControls);
   updateHeaderControls();
 
   function renderHeader() {

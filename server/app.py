@@ -8,9 +8,11 @@ import http.client
 import json
 import mimetypes
 import os
+import signal
 import socket
 import ssl
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from http import HTTPStatus
@@ -274,8 +276,8 @@ def make_handler(public_dir: Path, config_path: Path) -> type[BaseHTTPRequestHan
             elif content_type.startswith("text/") and "charset=" not in content_type:
                 content_type = f"{content_type}; charset=utf-8"
 
-            # Never aggressively cache Service Worker or HTML so updates roll out cleanly
-            if candidate.name in ("sw.js", "index.html", "manifest.webmanifest"):
+            # Always revalidate HTML, JS, CSS, manifest, and Service Worker so updates apply immediately
+            if candidate.suffix in (".html", ".js", ".css", ".webmanifest"):
                 cache_control = "no-cache, must-revalidate"
             else:
                 cache_control = "public, max-age=3600"
@@ -330,6 +332,11 @@ def main() -> None:
     load_config(config_path)
 
     server = create_server(host=host, port=port, public_dir=public_dir, config_path=config_path)
+
+    def _handle_sigterm(_signum: int, _frame: Any) -> None:
+        threading.Thread(target=server.shutdown, daemon=True).start()
+
+    signal.signal(signal.SIGTERM, _handle_sigterm)
     print(f"[myHome] Listening on http://{host}:{port} (config: {config_path})", flush=True)
     try:
         server.serve_forever()

@@ -1,11 +1,11 @@
-const CACHE_NAME = "myhome-shell-v2";
+const CACHE_NAME = "myhome-shell-v3";
 
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
-  "./manifest.webmanifest",
+  "./styles.css?v=2",
+  "./app.js?v=2",
+  "./manifest.webmanifest?v=2",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -51,10 +51,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Service list: network-first with cache fallback for offline launches
-  if (url.pathname === "/api/services") {
+  // Service list, HTML, JS, CSS: network-first with cache fallback so updates apply immediately
+  const isNetworkFirst =
+    request.mode === "navigate" ||
+    url.pathname === "/api/services" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith(".webmanifest");
+
+  if (isNetworkFirst) {
     event.respondWith(
-      fetch(request, { cache: "no-store" })
+      fetch(request, { cache: "no-cache" })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
@@ -62,31 +70,32 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() =>
+          caches.match(request).then((cached) => {
+            if (cached) return cached;
+            if (request.mode === "navigate") {
+              return caches.match("./index.html");
+            }
+            return new Response("Offline", { status: 503, statusText: "Offline" });
+          })
+        )
     );
     return;
   }
 
-  // Navigation & App Shell assets: cache-first with network fallback & refresh
+  // Static icons: cache-first with network fallback
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) {
         return cached;
       }
-      return fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => {
-          if (request.mode === "navigate") {
-            return caches.match("./index.html");
-          }
-          return new Response("Offline", { status: 503, statusText: "Offline" });
-        });
+      return fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      });
     })
   );
 });

@@ -305,6 +305,11 @@ class HttpServerAndSecurityTests(unittest.TestCase):
         self.assertEqual(head_status, 200)
         self.assertEqual(head_body, b"")
 
+        for asset_path in ("/app.js", "/styles.css"):
+            st, hdrs, _ = self._request("GET", asset_path)
+            self.assertEqual(st, 200)
+            self.assertIn("no-cache", hdrs["cache-control"])
+
     def test_api_status_mixed_online_and_offline(self) -> None:
         status, headers, body = self._request("GET", "/api/status")
         self.assertEqual(status, 200)

@@ -144,7 +144,8 @@ describe("static HTML, CSS, and Service Worker invariants", () => {
     expect(block).not.toBeNull();
     const assets = [...block[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
     for (const asset of assets) {
-      const target = asset === "./" ? "index.html" : asset.replace(/^\.\//, "");
+      const clean = asset.split("?")[0];
+      const target = clean === "./" ? "index.html" : clean.replace(/^\.\//, "");
       expect(existsSync(resolve(PUBLIC_DIR, target))).toBe(true);
     }
   });
