@@ -195,10 +195,49 @@ function createArrowIcon() {
   return svg;
 }
 
+function copyTextFallback(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.append(area);
+    area.select();
+    try {
+      const ok = document.execCommand("copy");
+      area.remove();
+      if (ok) resolve();
+      else reject(new Error("copy failed"));
+    } catch (err) {
+      area.remove();
+      reject(err);
+    }
+  });
+}
+
+export function isStandaloneMode() {
+  if (typeof window === "undefined") return false;
+  return Boolean(
+    window.matchMedia?.("(display-mode: standalone)").matches ||
+      window.matchMedia?.("(display-mode: fullscreen)").matches ||
+      window.navigator?.standalone === true
+  );
+}
+
 function initApp() {
   const elements = {
     subtitle: document.getElementById("server-subtitle"),
     host: document.getElementById("server-host"),
+    headerActions: document.getElementById("header-actions"),
+    installBtn: document.getElementById("install-btn"),
+    fullscreenBtn: document.getElementById("fullscreen-btn"),
+    installHelp: document.getElementById("install-help"),
+    installHelpClose: document.getElementById("install-help-close"),
+    copyOriginVal: document.getElementById("copy-origin-val"),
     serverDot: document.getElementById("server-status-dot"),
     serverText: document.getElementById("server-status-text"),
     offlineNotice: document.getElementById("offline-notice"),
@@ -213,6 +252,119 @@ function initApp() {
   let serverStatus = "checking";
   let isChecking = false;
   let pollTimer = null;
+  let deferredInstallPrompt = null;
+
+  function updateHeaderControls() {
+    const standalone = isStandaloneMode();
+    if (elements.installBtn) {
+      elements.installBtn.hidden = standalone;
+    }
+    if (elements.fullscreenBtn) {
+      const canFs = Boolean(
+        document.documentElement.requestFullscreen &&
+          document.fullscreenEnabled !== false
+      );
+      elements.fullscreenBtn.hidden = standalone || !canFs;
+      elements.fullscreenBtn.setAttribute(
+        "aria-pressed",
+        document.fullscreenElement ? "true" : "false"
+      );
+    }
+    if (elements.headerActions) {
+      const allHidden =
+        Boolean(elements.installBtn?.hidden) &&
+        Boolean(elements.fullscreenBtn?.hidden);
+      elements.headerActions.hidden = allHidden;
+    }
+    if (elements.copyOriginVal && window.location?.origin) {
+      elements.copyOriginVal.textContent = window.location.origin;
+    }
+  }
+
+  function setInstallHelpVisible(visible) {
+    if (!elements.installHelp || !elements.installBtn) return;
+    elements.installHelp.hidden = !visible;
+    elements.installBtn.setAttribute("aria-expanded", visible ? "true" : "false");
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    setInstallHelpVisible(false);
+    updateHeaderControls();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    setInstallHelpVisible(false);
+    if (elements.installBtn) {
+      elements.installBtn.hidden = true;
+    }
+    updateHeaderControls();
+  });
+
+  if (elements.installBtn) {
+    elements.installBtn.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        elements.installBtn.disabled = true;
+        try {
+          await deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+        } catch {
+          // Ignore dismissed prompt errors
+        } finally {
+          deferredInstallPrompt = null;
+          elements.installBtn.disabled = false;
+          updateHeaderControls();
+        }
+        return;
+      }
+      setInstallHelpVisible(elements.installHelp?.hidden ?? true);
+    });
+  }
+
+  if (elements.installHelpClose) {
+    elements.installHelpClose.addEventListener("click", () => {
+      setInstallHelpVisible(false);
+    });
+  }
+
+  for (const btn of document.querySelectorAll("[data-copy-target]")) {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.getAttribute("data-copy-target");
+      const el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      const original = btn.textContent;
+      try {
+        await copyTextFallback(el.textContent.trim());
+        btn.textContent = "Kopiert";
+      } catch {
+        btn.textContent = "Fehler";
+      }
+      window.setTimeout(() => {
+        btn.textContent = original;
+      }, 1500);
+    });
+  }
+
+  if (elements.fullscreenBtn) {
+    elements.fullscreenBtn.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        } else if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch {
+        // Ignore if browser rejects fullscreen request
+      } finally {
+        updateHeaderControls();
+      }
+    });
+  }
+
+  document.addEventListener("fullscreenchange", updateHeaderControls);
+  updateHeaderControls();
 
   function renderHeader() {
     elements.subtitle.textContent = config.server.subtitle;
@@ -430,9 +582,12 @@ function initApp() {
   })();
 
   // Register Service Worker for installable PWA & offline app shell
-  if ("serviceWorker" in navigator) {
+  const isLocalhost = ["localhost", "127.0.0.1", "[::1]"].includes(
+    window.location.hostname
+  );
+  if ("serviceWorker" in navigator && (window.isSecureContext || isLocalhost)) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {
         // Silently ignore on insecure contexts where SW is disabled
       });
     });

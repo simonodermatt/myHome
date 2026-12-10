@@ -118,12 +118,15 @@ describe("status state transitions (online / partial / offline)", () => {
 });
 
 describe("static HTML, CSS, and Service Worker invariants", () => {
-  test("index.html uses German locale, PWA tags, and zero external URLs", () => {
+  test("index.html uses German locale, PWA tags, install/fullscreen controls, and zero external resources", () => {
     const html = readFileSync(resolve(PUBLIC_DIR, "index.html"), "utf-8");
     expect(html).toContain('lang="de"');
     expect(html).toContain('rel="manifest"');
+    expect(html).toContain('id="install-btn"');
+    expect(html).toContain('id="fullscreen-btn"');
+    expect(html).toContain('id="install-help"');
     expect(html).toContain("prefers-color-scheme: dark");
-    expect(html).not.toMatch(/https?:\/\//);
+    expect(html).not.toMatch(/(?:src|href)=["']https?:\/\//i);
   });
 
   test("styles.css supports dark mode and prefers-reduced-motion", () => {

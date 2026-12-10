@@ -39,10 +39,108 @@
     <div class="app-shell">
       <header class="app-header">
         <div class="header-inner">
-          <h1 class="app-title">myHome</h1>
-          <p class="app-subtitle" id="server-subtitle">Heimserver · sdev</p>
+          <div class="header-title-group">
+            <h1 class="app-title">myHome</h1>
+            <p class="app-subtitle" id="server-subtitle">Heimserver · sdev</p>
+          </div>
+          <div class="header-actions" id="header-actions">
+            <button
+              type="button"
+              class="header-btn"
+              id="install-btn"
+              aria-expanded="false"
+              aria-controls="install-help"
+              title="App auf dem Gerät installieren"
+            >
+              Installieren
+            </button>
+            <button
+              type="button"
+              class="header-icon-btn"
+              id="fullscreen-btn"
+              aria-label="Vollbild umschalten"
+              aria-pressed="false"
+              title="Vollbild"
+            >
+              <svg
+                class="fullscreen-icon"
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+                aria-hidden="true"
+              >
+                <path d="M2.5 6V2.5H6" />
+                <path d="M10 2.5H13.5V6" />
+                <path d="M13.5 10V13.5H10" />
+                <path d="M6 13.5H2.5V10" />
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
+
+      <section
+        class="install-help"
+        id="install-help"
+        aria-label="Hinweis zur App-Installation"
+        hidden
+      >
+        <div class="install-help-inner">
+          <div class="install-help-head">
+            <p class="install-help-title">App-Installation &amp; Vollbild in Chrome</p>
+            <button
+              type="button"
+              class="install-help-close"
+              id="install-help-close"
+              aria-label="Hinweis schließen"
+            >
+              ×
+            </button>
+          </div>
+          <p class="install-help-text" id="install-help-text">
+            Chrome erlaubt App-Installation und Vollbild-Start über lokale
+            HTTP-IPs erst nach einmaliger Freigabe:
+          </p>
+          <ol class="install-help-steps">
+            <li>
+              <span>In Chrome öffnen:</span>
+              <div class="copy-row">
+                <code class="copy-value" id="copy-flag-val"
+                  >chrome://flags/#unsafely-treat-insecure-origin-as-secure</code
+                >
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy-target="copy-flag-val"
+                >
+                  Kopieren
+                </button>
+              </div>
+            </li>
+            <li>
+              <span>Auf <strong>Enabled</strong> setzen, diese Adresse eintragen &amp; Chrome neu starten:</span>
+              <div class="copy-row">
+                <code class="copy-value" id="copy-origin-val">http://192.168.0.165</code>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy-target="copy-origin-val"
+                >
+                  Kopieren
+                </button>
+              </div>
+            </li>
+            <li>
+              <span>Danach hier erneut auf <strong>Installieren</strong> tippen (oder Chrome-Menü ⋮ → „App installieren“).</span>
+            </li>
+          </ol>
+        </div>
+      </section>
 
       <section class="status-bar" aria-label="Serverstatus">
         <div class="status-bar-inner">

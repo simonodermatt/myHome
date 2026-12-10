@@ -1,4 +1,4 @@
-const CACHE_NAME = "myhome-shell-v1";
+const CACHE_NAME = "myhome-shell-v2";
 
 const APP_SHELL_ASSETS = [
   "./",

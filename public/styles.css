@@ -120,6 +120,191 @@ body {
 .header-inner {
   padding-bottom: 18px;
   border-bottom: var(--line-hairline) solid var(--hairline-strong);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.header-title-group {
+  min-width: 0;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.header-actions[hidden],
+.header-btn[hidden],
+.header-icon-btn[hidden] {
+  display: none;
+}
+
+.header-btn {
+  appearance: none;
+  border: var(--line-hairline) solid var(--ink-primary);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  min-height: 36px;
+  padding: 0 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.header-btn:active {
+  background-color: var(--ink-primary);
+  color: var(--bg-canvas);
+  transition-duration: 0ms;
+}
+
+.header-btn:focus-visible,
+.header-icon-btn:focus-visible,
+.copy-btn:focus-visible,
+.install-help-close:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.header-icon-btn {
+  appearance: none;
+  border: var(--line-hairline) solid var(--hairline);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--ink-primary);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.header-icon-btn:active,
+.header-icon-btn[aria-pressed="true"] {
+  background-color: var(--bg-surface-active);
+  border-color: var(--ink-primary);
+}
+
+@media (hover: hover) {
+  .header-btn:hover {
+    background-color: var(--ink-primary);
+    color: var(--bg-canvas);
+  }
+
+  .header-icon-btn:hover,
+  .copy-btn:hover {
+    background-color: var(--bg-surface-active);
+  }
+}
+
+/* === Installations-Hilfe (aufklappbar, Schweizer Raster) === */
+.install-help {
+  padding-inline: var(--gutter);
+}
+
+.install-help[hidden] {
+  display: none;
+}
+
+.install-help-inner {
+  background-color: var(--bg-subtle);
+  border-left: var(--line-accent) solid var(--ink-primary);
+  border-bottom: var(--line-hairline) solid var(--hairline);
+  padding: 14px;
+}
+
+.install-help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.install-help-title {
+  margin: 0;
+  font-size: var(--text-notice);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.install-help-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 20px;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.install-help-text {
+  margin: 6px 0 10px;
+  font-size: var(--text-meta);
+  line-height: var(--leading-normal);
+  color: var(--ink-secondary);
+}
+
+.install-help-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--text-meta);
+  line-height: var(--leading-normal);
+  color: var(--ink-primary);
+}
+
+.copy-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.copy-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 8px;
+  background-color: var(--bg-canvas);
+  border: var(--line-hairline) solid var(--hairline);
+  color: var(--ink-primary);
+}
+
+.copy-btn {
+  appearance: none;
+  flex-shrink: 0;
+  border: var(--line-hairline) solid var(--ink-primary);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 0 10px;
+  cursor: pointer;
 }
 
 .app-title {

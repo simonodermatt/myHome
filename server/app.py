@@ -311,6 +311,12 @@ def create_server(
         allow_reuse_address = True
         daemon_threads = True
 
+        def handle_error(self, request: Any, client_address: Any) -> None:
+            exc_type = sys.exc_info()[0]
+            if exc_type in (ConnectionResetError, BrokenPipeError, TimeoutError):
+                return
+            super().handle_error(request, client_address)
+
     return ReusableThreadingHTTPServer((host, port), handler_cls)
 
 

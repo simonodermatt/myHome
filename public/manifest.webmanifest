@@ -1,15 +1,23 @@
 {
+  "id": "/",
   "name": "myHome",
   "short_name": "myHome",
   "description": "Lokaler Einstiegspunkt für die Dienste auf dem Heimserver sdev.",
   "lang": "de",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "background_color": "#FAFAFA",
   "theme_color": "#FAFAFA",
   "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "./icons/icon-192.png",
       "sizes": "192x192",

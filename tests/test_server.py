@@ -343,15 +343,18 @@ class HttpServerAndSecurityTests(unittest.TestCase):
             icon_rel = icon["src"].lstrip("./")
             st, _, img_bytes = self._request("GET", f"/{icon_rel}")
             self.assertEqual(st, 200)
-            w_exp, h_exp = map(int, icon["sizes"].split("x"))
-            with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
-                tf.write(img_bytes)
-                img_path = Path(tf.name)
-            try:
-                with Image.open(img_path) as im:
-                    self.assertEqual(im.size, (w_exp, h_exp))
-            finally:
-                img_path.unlink(missing_ok=True)
+            if icon.get("type") == "image/png":
+                w_exp, h_exp = map(int, icon["sizes"].split("x"))
+                with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
+                    tf.write(img_bytes)
+                    img_path = Path(tf.name)
+                try:
+                    with Image.open(img_path) as im:
+                        self.assertEqual(im.size, (w_exp, h_exp))
+                finally:
+                    img_path.unlink(missing_ok=True)
+            else:
+                self.assertIn(b"<svg", img_bytes)
 
         # Verify every precached SW asset actually exists and returns 200
         sw_status, sw_headers, sw_body = self._request("GET", "/sw.js")
