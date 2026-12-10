@@ -73,6 +73,9 @@ class ConfigValidationTests(unittest.TestCase):
         self.assertEqual(cfg["server"]["host"], "192.168.0.165")
         ids = [s["id"] for s in cfg["services"]]
         self.assertEqual(ids, ["cockpit", "my-music", "kunst-fileshare"])
+        urls = {s["id"]: s["url"] for s in cfg["services"]}
+        self.assertEqual(urls["my-music"], "https://192.168.0.165:3443")
+        self.assertEqual(urls["kunst-fileshare"], "https://192.168.0.165:8443")
 
     def test_public_payload_strips_internal_check_config(self) -> None:
         cfg = myhome_app.load_config(ROOT_DIR / "config" / "services.json")

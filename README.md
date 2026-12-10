@@ -7,8 +7,8 @@ Minimalistischer, lokaler Mobile-Einstiegspunkt (PWA) für die internen Dienste 
 - **Im Heimnetz:** `http://192.168.0.165`
 - **Aktuelle Dienste:**
   - `01` **Cockpit** (`https://192.168.0.165:9090`)
-  - `02` **my Music** / OwnTone (`http://192.168.0.165:3689`)
-  - `03` **Kunst Fileshare** / FileBrowser (`http://192.168.0.165:8080`)
+  - `02` **my Music** / OwnTone (`https://192.168.0.165:3443`)
+  - `03` **Kunst Fileshare** / FileBrowser (`https://192.168.0.165:8443`)
 
 ## Als Android-App installieren (PWA)
 
